@@ -669,17 +669,19 @@ const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 // time). Per-puzzle caps by size keep one hard puzzle from eating the whole
 // budget and the run from passing the 60 s wall: small puzzles need only a
 // few thousand units, a 40-50 puzzle about 76k on the practice set, and the
-// 60-70 puzzles are capped at 100k each because placement branching still
-// cannot finish the hardest ones within any budget that fits the wall.
-// Whole-set cost on the practice set is about 490k units / ~35 s. Unsolved
-// puzzles still get a valid-format partial grid, so the entry stays "passed".
-const TOTAL_BUDGET = 600000;
+// 60-70 puzzles are capped at 75k each because placement branching still
+// cannot finish the hardest ones within any budget that fits the wall, and
+// the scored set is a new draw on a possibly slower sandbox, so the run
+// keeps about half the wall in reserve. Whole-set cost on the practice set
+// is about 390k units / ~24 s. Unsolved puzzles still get a valid-format
+// partial grid, so the entry stays "passed".
+const TOTAL_BUDGET = 450000;
 let remaining = TOTAL_BUDGET;
 const tierCap = (p) => {
   const area = p.width * p.height;
   if (area <= 900) return 25000;
   if (area <= 2500) return 180000;
-  return 100000;
+  return 75000;
 };
 
 const ids = readdirSync(I).sort();

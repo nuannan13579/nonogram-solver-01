@@ -34,9 +34,9 @@ A nonogram (paint-by-numbers) solver written for make.fun's
 ## Local results (practice set, kit scorer)
 
 - House baseline (line-guess 1.0.0): 200,000 (2/10 solved)
-- This solver: **600,000 (6/10 solved)**, `passed = 1`, about 31 s wall on
-  one core. The four 60-70 puzzles need a stronger search than probing +
-  placement branching within the wall budget.
+- This solver: **600,000 (6/10 solved)**, `passed = 1`, about 24 s wall on
+  one core, about 40% of the 60 s budget. The four 60-70 puzzles need a
+  stronger search than probing + placement branching within the wall budget.
 
 ## Run
 
